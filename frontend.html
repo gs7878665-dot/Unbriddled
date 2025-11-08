@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SafeClick — Digital Safety Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+  <meta name="description" content="Paste suspicious text and get an instant safety analysis (fake news, phishing, manipulation)." />
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <h1>SafeClick</h1>
+      <p class="tagline">Paste any message — get instant verification across trusted sources (Wikipedia, news, fact-checkers).</p>
+    </header>
+
+    <section class="app-card">
+      <label for="inputText" class="label">Paste suspicious text here</label>
+      <textarea id="inputText" placeholder="Paste WhatsApp forwards, emails, headlines or messages..." rows="8"></textarea>
+
+      <div class="controls">
+        <select id="langSelect" aria-label="Language">
+          <option value="auto">Auto-detect / English</option>
+          <option value="hi">Hindi</option>
+          <option value="ta">Tamil</option>
+          <option value="te">Telugu</option>
+          <option value="bn">Bengali</option>
+        </select>
+
+        <button id="analyzeBtn" class="primary">Analyze</button>
+        <button id="clearBtn" class="ghost">Clear</button>
+      </div>
+
+      <div id="status" class="status hidden">
+        <div class="spinner" aria-hidden="true"></div>
+        <div id="statusText">Analyzing…</div>
+      </div>
+
+      <div id="resultArea" class="result hidden" aria-live="polite"></div>
+
+      <details class="notes">
+        <summary>Notes</summary>
+        <ul>
+          <li>Frontend calls <code>/api/verify</code> on the local server. If server is unreachable, a local heuristic fallback is shown.</li>
+          <li>For production, host the aggregator server and secure API keys (NewsAPI) server-side.</li>
+        </ul>
+      </details>
+    </section>
+
+    <footer class="footer">
+      <small>Made for Hackathon — SafeClick • Multi-source verification demo</small>
+    </footer>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
